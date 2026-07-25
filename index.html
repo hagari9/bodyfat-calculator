@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מחשבון אחוז שומן</title>
+  <meta name="description" content="מחשבון אחוז שומן בגוף בשיטת ההיקפים, כולל הסבר מדידה והשוואה לטווח הבריא לפי גיל ומין." />
+
+  <meta property="og:title" content="מחשבון אחוז שומן" />
+  <meta property="og:description" content="חשב אחוז שומן שלכם בשיטת ההיקפים, וראו לאיזה טווח הוא נופל לפי גיל ומין." />
+  <meta property="og:image" content="https://i.imgur.com/Ax7X5P1.png" />
+  <meta property="og:type" content="website" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    input[type=number]::-webkit-outer-spin-button,
+    input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="bg-[#FCF7E8] px-4 py-8">
+
+  <div class="bg-white w-full max-w-lg mx-auto p-5 md:p-8 rounded-2xl shadow-2xl border border-gray-200">
+
+    <div class="flex justify-center mb-5">
+      <img src="https://i.imgur.com/Ax7X5P1.png" alt="HAGAR" class="h-20 w-auto" />
+    </div>
+
+    <h1 class="text-3xl font-extrabold text-center text-[#43B7A1] mb-2">מחשבון אחוז שומן</h1>
+    <p class="text-center text-gray-500 text-sm mb-7">בשיטת ההיקפים — צריך רק סרט מדידה</p>
+
+    <form id="form" class="space-y-6" autocomplete="off">
+
+      <div>
+        <label class="block text-gray-700 text-lg font-semibold mb-2">איך לפנות אלייך?</label>
+        <div class="flex gap-3">
+          <label class="flex-1 inline-flex items-center justify-center bg-[#E6F5F2] hover:bg-[#D1EBE2] px-4 py-2.5 rounded-xl cursor-pointer transition-colors">
+            <input type="radio" name="sex" value="female" class="h-5 w-5 accent-[#43B7A1]" />
+            <span class="mr-2 text-gray-800">אישה</span>
+          </label>
+          <label class="flex-1 inline-flex items-center justify-center bg-[#E6F5F2] hover:bg-[#D1EBE2] px-4 py-2.5 rounded-xl cursor-pointer transition-colors">
+            <input type="radio" name="sex" value="male" class="h-5 w-5 accent-[#43B7A1]" />
+            <span class="mr-2 text-gray-800">גבר</span>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <label for="age" class="block text-gray-700 text-lg font-semibold mb-2">גיל</label>
+        <input type="number" id="age" inputmode="numeric" placeholder="שנים"
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#43B7A1] focus:border-[#43B7A1] outline-none transition text-gray-900" />
+      </div>
+
+      <div>
+        <label for="height" class="block text-gray-700 text-lg font-semibold mb-2">גובה</label>
+        <input type="number" id="height" inputmode="decimal" placeholder="ס״מ"
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#43B7A1] focus:border-[#43B7A1] outline-none transition text-gray-900" />
+        <p class="text-gray-500 text-sm mt-1.5">ללא נעליים.</p>
+      </div>
+
+      <div>
+        <label for="neck" class="block text-gray-700 text-lg font-semibold mb-2">היקף צוואר</label>
+        <input type="number" id="neck" inputmode="decimal" placeholder="ס״מ"
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#43B7A1] focus:border-[#43B7A1] outline-none transition text-gray-900" />
+        <div class="flex items-center gap-3 mt-2">
+          <img src="data:image/png;base64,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" alt="" class="w-16 h-16 rounded-full flex-none" />
+          <p class="text-gray-500 text-sm leading-relaxed text-center">בחלק הצר ביותר של הצוואר, לרוב מתחת לגרוגרת. הסרט נוגע בעור בעדינות — לא רפוי ולא לוחץ.</p>
+        </div>
+      </div>
+
+      <div>
+        <label for="waist" class="block text-gray-700 text-lg font-semibold mb-2">היקף מותניים</label>
+        <input type="number" id="waist" inputmode="decimal" placeholder="ס״מ"
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#43B7A1] focus:border-[#43B7A1] outline-none transition text-gray-900" />
+        <div class="flex items-center gap-3 mt-2">
+          <img src="data:image/png;base64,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" alt="" class="w-16 h-16 rounded-full flex-none" />
+          <p id="waistHint" class="text-gray-500 text-sm leading-relaxed text-center">בקו הצר ביותר של המותניים, לרוב מעט מעל הפופיק. בעמידה רגועה, בלי להכניס את הבטן.</p>
+        </div>
+      </div>
+
+      <div id="hipWrap" class="hidden">
+        <label for="hip" class="block text-gray-700 text-lg font-semibold mb-2">היקף ירכיים</label>
+        <input type="number" id="hip" inputmode="decimal" placeholder="ס״מ"
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-[#43B7A1] focus:border-[#43B7A1] outline-none transition text-gray-900" />
+        <div class="flex items-center gap-3 mt-2">
+          <img src="data:image/png;base64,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" alt="" class="w-16 h-16 rounded-full flex-none" />
+          <p class="text-gray-500 text-sm leading-relaxed text-center">בנקודה הרחבה ביותר — כולל הישבן והירכיים. עמדו מול מראה בצד כדי לוודא שהסרט מאוזן.</p>
+        </div>
+      </div>
+
+      <button type="submit"
+        class="w-full bg-[#43B7A1] hover:bg-[#3A9D8A] text-white text-lg font-bold py-3.5 rounded-xl shadow-md hover:shadow-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#43B7A1] focus:ring-opacity-50">
+        חשב אחוז שומן
+      </button>
+
+    </form>
+
+    <details class="mt-6 bg-[#E6F5F2] rounded-xl px-5 py-4">
+      <summary class="cursor-pointer font-bold text-[#2F8574] select-none">איך מודדים נכון?</summary>
+      <ul class="mt-3 space-y-2 text-gray-700 text-sm leading-relaxed list-disc pr-5">
+        <li>השתמשו בסרט מדידה רך וגמיש, לא ממתכת.</li>
+        <li>אל תמשכו את הסרט חזק מדי, אבל גם אל תשאירו אותו רפוי.</li>
+        <li>הסרט מקביל לרצפה לאורך כל ההיקף.</li>
+        <li>מדדו על עור חשוף או מעל בגד דק וצמוד.</li>
+        <li>עמדו זקופים ורגועים, בלי להכניס את הבטן ובלי להחזיק את הנשימה.</li>
+        <li>מדדו כל היקף פעמיים. אם יצא הפרש גדול מסנטימטר, מדדו שוב.</li>
+        <li>מדדו תמיד באותו זמן ביום, רצוי בבוקר, כדי שההשוואה לאורך זמן תהיה עקבית.</li>
+      </ul>
+    </details>
+
+    <div id="result" class="hidden mt-7"></div>
+
+    <p id="error" class="hidden mt-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm"></p>
+
+    <p class="mt-8 text-center text-gray-400 text-xs leading-relaxed">
+      החישוב מבוסס על שיטת ההיקפים (U.S. Navy) והשוואת הטווחים על Gallagher et al., Am J Clin Nutr 2000.<br />
+      המחשבון מספק מידע כללי בלבד, אינו מהווה אבחון, ייעוץ או טיפול רפואי או תזונתי,
+      ואין להסתמך עליו לצורך קבלת החלטות בריאותיות. השימוש בו הוא באחריות המשתמש בלבד.
+      בכל שאלה או מצב בריאותי יש לפנות לרופא או לאיש מקצוע מוסמך.
+    </p>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fields = ['age', 'height', 'neck', 'waist', 'hip'];
+    const LABELS = {
+      age: 'גיל', height: 'גובה', neck: 'היקף צוואר',
+      waist: 'היקף מותניים', hip: 'היקף ירכיים',
+    };
+
+    const BANDS = {
+      female: [[40, 21, 33, 39], [60, 23, 34, 40], [Infinity, 24, 36, 42]],
+      male:   [[40,  8, 20, 25], [60, 11, 22, 28], [Infinity, 13, 25, 30]],
+    };
+
+    const CATEGORIES = [
+      { label: 'מתחת לטווח הבריא',        bg: '#FFFFFF', fg: '#000000' },
+      { label: 'בטווח הבריא',              bg: '#43B7A1', fg: '#FFFFFF' },
+      { label: 'מעל הטווח הבריא',          bg: '#EFE2BB', fg: '#000000' },
+      { label: 'טווח בסיכון בריאותי מוגבר', bg: '#000000', fg: '#FFFFFF' },
+    ];
+
+    const NOTES = [
+      'שומן נמוך מדי משפיע על ההורמונים, על בריאות העצם ועל המחזור. זה לא "בטוח יותר" מאחוז גבוה.',
+      'זה הטווח שבו הגוף מתפקד הכי טוב. הוא רחב — אין בתוכו מספר אחד נכון.',
+      'עלייה מעל הטווח מעלה בהדרגה סיכון בריאותי. השינוי המשמעותי הוא הרגלים, לא מספרים.',
+      'כדאי להיוועץ באיש מקצוע. מדובר בתהליך הדרגתי, לא בשינוי חד.',
+    ];
+
+    function bandsFor(sex, age) {
+      return BANDS[sex].find((b) => age < b[0]).slice(1);
+    }
+
+    function categoryOf(bf, [under, healthy, over]) {
+      if (bf < under) return 0;
+      if (bf < healthy) return 1;
+      if (bf < over) return 2;
+      return 3;
+    }
+
+    function navyBodyFat(sex, height, neck, waist, hip) {
+      if (sex === 'male') {
+        const inner = waist - neck;
+        if (inner <= 0) return null;
+        return 495 / (1.0324 - 0.19077 * Math.log10(inner) + 0.15456 * Math.log10(height)) - 450;
+      }
+      const inner = waist + hip - neck;
+      if (inner <= 0) return null;
+      return 495 / (1.29579 - 0.35004 * Math.log10(inner) + 0.22100 * Math.log10(height)) - 450;
+    }
+
+    function showError(msg) {
+      $('result').classList.add('hidden');
+      const el = $('error');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function currentSex() {
+      const sexInput = document.querySelector('input[name="sex"]:checked');
+      return sexInput ? sexInput.value : null;
+    }
+
+    function syncUI() {
+      const sex = currentSex();
+      $('hipWrap').classList.toggle('hidden', sex !== 'female');
+      $('waistHint').textContent = sex === 'male'
+        ? 'בגובה הטבור, בעמידה רגועה, בלי להכניס את הבטן ובלי להחזיק את הנשימה.'
+        : 'בקו הצר ביותר של המותניים, לרוב מעט מעל הפופיק. בעמידה רגועה, בלי להכניס את הבטן.';
+    }
+
+    function compute() {
+      const sex = currentSex();
+      $('error').classList.add('hidden');
+
+      const v = {};
+      for (const f of fields) v[f] = parseFloat(String($(f).value).replace(',', '.'));
+
+      const needed = ['age', 'height', 'neck', 'waist'].concat(sex === 'female' ? ['hip'] : []);
+      const missing = needed.filter((f) => !(v[f] > 0));
+      for (const f of fields) {
+        $(f).classList.toggle('border-red-400', missing.includes(f));
+        $(f).classList.toggle('border-gray-300', !missing.includes(f));
+      }
+      if (!sex || missing.length) {
+        const names = missing.map((f) => LABELS[f]);
+        if (!sex) names.unshift('בחירה בין אישה לגבר');
+        showError('חסר עדיין: ' + names.join(', ') + '.');
+        return;
+      }
+
+      const bf = navyBodyFat(sex, v.height, v.neck, v.waist, v.hip);
+      if (bf === null || !isFinite(bf) || bf < 3 || bf > 70) {
+        showError('התוצאה לא נראית הגיונית. בדקו שכל ההיקפים הוזנו בסנטימטרים ושהמדידות נכונות.');
+        return;
+      }
+
+      const band = bandsFor(sex, v.age);
+      const idx = categoryOf(bf, band);
+      const cat = CATEGORIES[idx];
+
+      $('result').innerHTML = `
+        <div class="bg-[#E6F5F2] rounded-2xl border border-[#B9DED5] p-6 text-center">
+          <p class="text-gray-600 font-semibold mb-1">אחוז השומן שלך</p>
+          <p class="text-5xl font-extrabold text-[#43B7A1] leading-none" dir="ltr">${bf.toFixed(1)}%</p>
+          <p class="text-gray-500 text-sm mt-2">טווח הסטייה של שיטת המדידה: כשלושה עד ארבעה אחוזים לכל כיוון</p>
+
+          <div class="mt-5 rounded-xl px-4 py-3 font-bold border border-gray-300"
+               style="background:${cat.bg};color:${cat.fg}">
+            ${cat.label}
+          </div>
+
+          <p class="text-gray-700 mt-4">
+            הטווח הבריא בגילך: <span class="font-bold" dir="ltr">${band[0]}%–${band[1]}%</span>
+          </p>
+          <p class="text-gray-600 text-sm mt-3 leading-relaxed">${NOTES[idx]}</p>
+        </div>
+
+        <p class="text-gray-500 text-sm mt-4 text-center leading-relaxed">
+          אחוז שומן הוא נתון אחד מתוך תמונה שלמה, לצד תזונה, פעילות, שינה ובריאות כללית.
+          הפירוש שלו הוא תמיד אישי, ולכן המחשבון אינו מחליף אבחון, ייעוץ או טיפול מקצועי.
+          לליווי והתאמה אישית — אני כאן.
+        </p>
+      `;
+      $('result').classList.remove('hidden');
+    }
+
+    $('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      syncUI();
+      compute();
+      const target = $('result').classList.contains('hidden') ? $('error') : $('result');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    function reset() {
+      $('result').classList.add('hidden');
+      $('error').classList.add('hidden');
+      syncUI();
+    }
+
+    let lastSex = currentSex();
+
+    document.addEventListener('input', reset);
+    document.addEventListener('change', (e) => {
+      if (e.target.name === 'sex' && e.target.value !== lastSex) {
+        const isSwitch = lastSex !== null;
+        lastSex = e.target.value;
+        for (const f of isSwitch ? fields : []) {
+          $(f).value = '';
+          $(f).classList.remove('border-red-400');
+          $(f).classList.add('border-gray-300');
+        }
+      }
+      reset();
+    });
+    syncUI();
+  </script>
+</body>
+</html>
